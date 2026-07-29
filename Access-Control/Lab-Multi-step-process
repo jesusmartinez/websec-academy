@@ -1,0 +1,14 @@
+## Lab 12. Multi-step process with no access control on one step
+
+Goal: Promote user `wiener` to have administrator roles
+
+Attack: Basically replicate an `admin` only action with a regular a user. It succeeds.
+
+Steps:
+1. Login with user `administrator:admin`
+2. Perform elevating roles on `carlos`
+3. Send to repeater `POST /admin-roles` with `action=upgrade&confirmed=true&username=carlos`
+4. Log out
+5. Login with `wiener`
+6. Replace `Cookie: session=` in Repeater with `wiener` session
+7. Update `action=upgrade&confirmed=true&username=wiener` and `POST`

