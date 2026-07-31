@@ -16,13 +16,3 @@ If inserted inside `HTML` body:
 </script>
 ```
 It triggers `alert(1)`
-
-### Example 2
-`
-https://YOUR-LAB-ID.web-security-academy.net/?%27accesskey=%27x%27onclick=%27alert(1)
-`
-
-Where:
-```html
-<link rel="canonical" href="https://0af5004504d9345384fabdc4004600c5.web-security-academy.net/?" accesskey="x" onclick="alert(1)">
-```

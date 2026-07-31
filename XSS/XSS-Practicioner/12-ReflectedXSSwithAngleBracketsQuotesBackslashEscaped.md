@@ -3,3 +3,4 @@ A Search box contains reflected XSS that prints the sent parameter inside a temp
 
 ### Attack
 `${alert(1)}`
+![alt text](image-1.png)

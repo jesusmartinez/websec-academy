@@ -7,11 +7,13 @@ Steal victim's cookies.
 Website allows **XSS** that allows `comment` field inside `<form>` to execute **JS** code.
 
 ### Attack 1:
-1. Inject `3-attack.html` in the inside `<form>` `comment`.
+1. Inject `13-attack.html` in the inside `<form>` `comment`.
 2. Wait for victim to visit.
 3. Visit the blog and will see victim's `cookie` posted.
 4. Go to `/my-account` and send it to **Burp Repeater**.
 5. Replace the stolen `cookie`.
+6. Victim visits the page and the comment on his/her behalf is posted with the cookie.
+![alt text](image.png)
 
 ### Attack 2:
 1. **Burp Collaborator** is require to capture external DNS/HTTP interaction. click "**Copy to clipboard**"

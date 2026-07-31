@@ -1,7 +1,8 @@
 ## Lab: Stored XSS into onclick event with angle brackets and double quotes HTML-encoded and single quotes and backslash escaped
 
 When posting a comment in a blog entering a website of the user who posted, the comment looks like:
-![alt text](image.png)
+
+![alt text](george.png)
 
 If the user is clicked, it takes you to the website of the user.
 

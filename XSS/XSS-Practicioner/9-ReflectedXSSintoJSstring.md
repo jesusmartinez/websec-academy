@@ -24,3 +24,5 @@ Notice that string is not terminated at the end, which causes syntax error. `-` 
     var searchTerms = 'test\\'-alert(0)-//';
 ```
 Since `/` is not escaped neither, the `//` is used to comment the rest of the line.
+![alt text](image-2.png)
+![alt text](image-3.png)
