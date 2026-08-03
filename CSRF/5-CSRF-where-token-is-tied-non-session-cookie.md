@@ -25,3 +25,5 @@ Request contains `csrf-key` in the cookie and `csrf` token as parameter.
 ### Attack
 1. Craft a`csrf` attack that submits a `<form>` but instead of using `JS` to submit it. The `/search` exploit must be invoked first.
 2. Below the crafted `<form>` create an `<img>` element that invokes the `/search=hat%0d%0aSet-Cookie:%20csrfKey=ATTACKERS_VALUE`. Add an `onerror` function that triggers the `<form>` submit. See `5-attack.html`
+3. Deliver attack to the victim. Assuming the victim triggers it.
+![alt text](image-5.png)

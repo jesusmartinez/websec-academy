@@ -1,4 +1,4 @@
-## Path Traversal
+# Path Traversal
 
 ### Use case 1
 You might be able to use nested traversal sequences, such as `....//` or `....\/`. These revert to simple traversal sequences when the inner sequence is stripped.
